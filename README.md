@@ -135,8 +135,50 @@ The terminal will display the local URL where the frontend is available.
 | `npm run dev` | Starts the backend development server. |
 | `npm start` | Starts the backend server. |
 | `npm test` | Runs the test suite. |
-| `npm run test:verbose` | Runs tests with verbose output. |
-| `npm run test:coverage` | Runs tests with coverage reporting. |
+
+## 🧪 Backend Testing
+
+The backend uses Vitest as its testing framework and Supertest to test HTTP requests and API endpoints.
+
+The testing environment is configured through vitest.config.ts, using Node.js as the execution environment.
+
+### 🚀 Running Tests
+
+Navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the test suite:
+
+```bash
+npm test
+```
+
+### 📋 Available Testing Commands
+
+| Command | Description |
+|---|---|
+| `npm test` | Runs the test suite using Vitest. |
+| `npm run test:verbose` | Runs all tests with detailed output.|
+| `npm run test:coverage` | Runs tests and generates a code coverage report. |
+
+To generate a code coverage report, execute:
+
+```bash
+npm run test:coverage
+```
+
+This command uses @vitest/coverage-v8 to measure code coverage.
+
+The coverage report helps identify which parts of the backend are covered by tests and which areas may require additional testing.
 
 ## 🎯 Project Goals
 
