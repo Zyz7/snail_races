@@ -2,7 +2,7 @@
  * @swagger
  * tags:
  *   name: Auth
- *   description: Endpoints de autenticación y gestión de sesión
+ *   description: Authentication and session management endpoints
  */
 
 /**
@@ -87,15 +87,15 @@
  *       properties:
  *         message:
  *           type: string
- *           example: No autenticado
+ *           example: Not authenticated
  */
 
 /**
  * @swagger
  * /auth/login:
  *   post:
- *     summary: Iniciar sesión
- *     description: Autentica un usuario mediante su correo electrónico y contraseña.
+ *     summary: Log in
+ *     description: Authenticates a user using their email and password.
  *     tags:
  *       - Auth
  *     requestBody:
@@ -106,27 +106,27 @@
  *             $ref: '#/components/schemas/LoginRequest'
  *     responses:
  *       200:
- *         description: Inicio de sesión exitoso
+ *         description: Successful login
  *         content:
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/LoginResponse'
  *       401:
- *         description: Credenciales inválidas
+ *         description: Invalid credentials
  *         content:
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/ErrorResponse'
  *       400:
- *         description: Datos de entrada inválidos
+ *         description: Invalid input data
  */
  
 /**
  * @swagger
  * /auth/register:
  *   post:
- *     summary: Registrar un usuario
- *     description: Crea una nueva cuenta de usuario.
+ *     summary: Register a user
+ *     description: Create a new user account.
  *     tags:
  *       - Auth
  *     requestBody:
@@ -137,13 +137,13 @@
  *             $ref: '#/components/schemas/RegisterRequest'
  *     responses:
  *       201:
- *         description: Usuario registrado correctamente
+ *         description: User registered correctly
  *         content:
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/RegisterResponse'
  *       400:
- *         description: Datos inválidos o la contraseña no coincide con su confirmación
+ *         description: Invalid data or password does not match your confirmation
  *         content:
  *           application/json:
  *             schema:
@@ -154,13 +154,13 @@
  * @swagger
  * /auth/logout:
  *   post:
- *     summary: Cerrar sesión
- *     description: Cierra la sesión del usuario.
+ *     summary: Sign out
+ *     description: Log out of the user.
  *     tags:
  *       - Auth
  *     responses:
  *       200:
- *         description: Logout exitoso
+ *         description: Successful logout
  *         content:
  *           application/json:
  *             schema:
@@ -171,17 +171,17 @@
  * @swagger
  * /auth/me:
  *   get:
- *     summary: Obtener usuario autenticado
- *     description: Obtiene la información del usuario actualmente autenticado.
+ *     summary: Get authenticated user
+ *     description: Gets the information of the currently authenticated user.
  *     tags:
  *       - Auth
  *     security:
  *       - bearerAuth: []
  *     responses:
  *       200:
- *         description: Información del usuario autenticado
+ *         description: Authenticated user information
  *       401:
- *         description: Token inválido, expirado o ausente
+ *         description: Invalid, expired or absent token
  *         content:
  *           application/json:
  *             schema:

@@ -20,11 +20,3 @@ function requiredEnv(name: string): string {
 
     return value;
 }
-
-/*
-export const env = {
-    stripeKey: process.env.STRIPE_KEY,
-    stripeWebhook: process.env.STRIPE_WEBHOOK,
-    port: process.env.PORT || 3000
-};
-*/

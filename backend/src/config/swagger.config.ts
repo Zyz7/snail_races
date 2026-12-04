@@ -5,15 +5,15 @@ const swaggerOptions: swaggerJSDoc.Options = {
     openapi: "3.0.0",
 
     info: {
-      title: "Mi API",
+      title: "API",
       version: "1.0.0",
-      description: "Documentación de la API",
+      description: "API Documentation",
     },
 
     servers: [
       {
         url: "http://localhost:3000/api/v1",
-        description: "Servidor local",
+        description: "Local Server",
       },
     ],
 

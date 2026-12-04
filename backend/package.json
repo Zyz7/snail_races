@@ -44,5 +44,11 @@
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.0.3"
+  },
+  "overrides": {
+      "swagger-jsdoc": {
+      "glob": "15.0.0"
+    },
+    "minimatch": "^11.0.8"
   }
 }

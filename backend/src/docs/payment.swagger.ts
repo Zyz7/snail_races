@@ -2,7 +2,7 @@
  * @swagger
  * tags:
  *   name: Payments
- *   description: Operaciones relacionadas con saldo y pagos
+ *   description: Operations related to balance and payments
  */
 
 /**
@@ -18,11 +18,11 @@
  *       properties:
  *         amount:
  *           type: integer
- *           description: Monto de la recarga expresado en centavos
+ *           description: Recharge amount expressed in cents
  *           example: 10000
  *         currency:
  *           type: string
- *           description: Moneda utilizada para la recarga
+ *           description: Currency used for recharge
  *           example: MXN
  *
  *     PaymentCreateResponse:
@@ -30,11 +30,11 @@
  *       properties:
  *         paymentId:
  *           type: integer
- *           description: ID interno del pago
+ *           description: Internal payment ID
  *           example: 1
  *         checkoutUrl:
  *           type: string
- *           description: URL del Checkout de Stripe
+ *           description: Stripe Checkout URL
  *           example: https://checkout.stripe.com/c/pay/cs_test_...
  *
  *     PaymentResponse:
@@ -42,11 +42,11 @@
  *       properties:
  *         id:
  *           type: string
- *           description: ID del pago proporcionado por el proveedor
+ *           description: Payment ID provided by the provider
  *           example: pi_3N123456789
  *         status:
  *           type: string
- *           description: Estado del pago
+ *           description: Payment status
  *           enum:
  *             - pending
  *             - processing
@@ -57,34 +57,34 @@
  *           example: paid
  *         status_detail:
  *           type: string
- *           description: Detalle del estado del pago
+ *           description: Detail of payment status
  *           example: Payment completed successfully
  *         transaction_amount:
  *           type: string
- *           description: Monto de la transacción
+ *           description: Transaction amount
  *           example: "100.00"
  *         date_created:
  *           type: string
  *           format: date-time
- *           description: Fecha de creación del pago
+ *           description: Payment creation date
  *           example: "2026-10-04T18:30:00.000Z"
  *         authorization_code:
  *           type: string
  *           nullable: true
- *           description: Código de autorización del pago
+ *           description: Payment authorization code
  *           example: pi_3N123456789
  *         reference:
  *           type: string
- *           description: Referencia del pago
+ *           description: Payment reference
  *           example: REF-123456
  *         payer_id:
  *           type: integer
- *           description: Identificador del pagador
+ *           description: Payer identifier
  *           example: 1
  *         payer_email:
  *           type: string
  *           format: email
- *           description: Correo electrónico del pagador
+ *           description: Payer's email
  *           example: usuario@example.com
  *
  *     PaymentError:
@@ -92,22 +92,22 @@
  *       properties:
  *         message:
  *           type: string
- *           example: No autenticado
+ *           example: Not authenticated
  */
 
 /**
  * @swagger
  * /payment/balance:
  *   get:
- *     summary: Obtener saldo disponible
- *     description: Obtiene el saldo disponible del usuario autenticado.
+ *     summary: Get available balance
+ *     description: Gets the available balance of the authenticated user.
  *     tags:
  *       - Payments
  *     security:
  *       - bearerAuth: []
  *     responses:
  *       200:
- *         description: Saldo obtenido correctamente
+ *         description: Balance obtained correctly
  *         content:
  *           application/json:
  *             schema:
@@ -115,11 +115,11 @@
  *               properties:
  *                 Balance:
  *                   type: number
- *                   description: Saldo disponible del usuario
+ *                   description: User's available balance
  *                   example: 100.50
  *
  *       401:
- *         description: Usuario no autenticado
+ *         description: Unauthenticated user
  *         content:
  *           application/json:
  *             schema:
@@ -130,8 +130,8 @@
  * @swagger
  * /payment/recharge:
  *   post:
- *     summary: Crear una recarga
- *     description: Crea un pago y genera una sesión de Checkout de Stripe.
+ *     summary: Create a recharge
+ *     description: Create a payment and generate a Stripe Checkout session.
  *     tags:
  *       - Payments
  *     security:
@@ -144,21 +144,21 @@
  *             $ref: '#/components/schemas/PaymentRechargeRequest'
  *     responses:
  *       201:
- *         description: Recarga creada correctamente
+ *         description: Recharge created correctly
  *         content:
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/PaymentCreateResponse'
  *
  *       400:
- *         description: Datos de recarga inválidos
+ *         description: Invalid recharge data
  *         content:
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/PaymentError'
  *
  *       401:
- *         description: Usuario no autenticado
+ *         description: Unauthenticated user
  *         content:
  *           application/json:
  *             schema:
@@ -169,8 +169,8 @@
  * @swagger
  * /payment/status/{id}:
  *   get:
- *     summary: Consultar estado del pago de un usuario
- *     description: Obtiene la información y el estado del pago asociado al usuario autenticado.
+ *     summary: Check a user's payment status
+ *     description: Obtains the payment information and status associated with the authenticated user.
  *     tags:
  *       - Payments
  *     security:
@@ -179,27 +179,27 @@
  *       - in: path
  *         name: id
  *         required: true
- *         description: ID del usuario
+ *         description: User ID
  *         schema:
  *           type: integer
  *         example: 1
  *     responses:
  *       200:
- *         description: Estado del pago obtenido correctamente
+ *         description: Payment status obtained correctly
  *         content:
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/PaymentResponse'
  *
  *       401:
- *         description: Usuario no autenticado
+ *         description: Unauthenticated user
  *         content:
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/PaymentError'
  *
  *       404:
- *         description: Pago no encontrado
+ *         description: Payment not found
  *         content:
  *           application/json:
  *             schema:
